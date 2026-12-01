@@ -1,0 +1,529 @@
+/* ==========================================================================
+   GM HOSPITALS — ARCHITECTURAL DESIGN SYSTEM
+   Palette: Pure White (#ffffff), Brand Teal (#1ba6b1), Black Text on White (#000000)
+   ========================================================================== */
+
+:root {
+    /* ── Core Chromatic Anchors ── */
+    --c-linen: #ffffff;
+    --c-emerald: #1ba6b1;
+    --c-black: #000000;
+
+    /* ── Pure White Alpha Scale (255, 255, 255) ── */
+    --linen-96: rgba(255, 255, 255, 0.97);
+    --linen-90: rgba(255, 255, 255, 0.94);
+    --linen-82: rgba(255, 255, 255, 0.96);
+    --linen-72: rgba(255, 255, 255, 0.90);
+    --linen-56: rgba(255, 255, 255, 0.64);
+    --linen-36: rgba(255, 255, 255, 0.42);
+    --linen-22: rgba(255, 255, 255, 0.28);
+    --linen-14: rgba(255, 255, 255, 0.18);
+    --linen-08: rgba(255, 255, 255, 0.12);
+    --linen-04: rgba(255, 255, 255, 0.06);
+
+    /* ── Black Ink Alpha Scale for White Surfaces (0, 0, 0) ── */
+    --black-88: rgba(0, 0, 0, 0.88);
+    --black-72: rgba(0, 0, 0, 0.72);
+    --black-52: rgba(0, 0, 0, 0.52);
+
+    /* ── Brand Teal Alpha Scale (27, 166, 177) ── */
+    --emerald-94: rgba(27, 166, 177, 1.00);
+    --emerald-86: rgba(27, 166, 177, 1.00);
+    --emerald-74: rgba(27, 166, 177, 0.92);
+    --emerald-62: rgba(27, 166, 177, 0.88);
+    --emerald-46: rgba(27, 166, 177, 0.62);
+    --emerald-32: rgba(27, 166, 177, 0.46);
+    --emerald-22: rgba(27, 166, 177, 0.32);
+    --emerald-15: rgba(27, 166, 177, 0.22);
+    --emerald-10: rgba(27, 166, 177, 0.13);
+    --emerald-06: rgba(27, 166, 177, 0.08);
+    --emerald-03: rgba(27, 166, 177, 0.045);
+
+    /* ── Semantic Surface & Ink Tokens (Black Ink on White Canvas) ── */
+    --bg-canvas: var(--c-linen);
+    --bg-dark: var(--c-emerald);
+    --surface-card: var(--c-linen);
+    --surface-card-hover: var(--emerald-03);
+    --surface-elevated: var(--linen-96);
+    --ink-heading: var(--c-black);
+    --ink-body: var(--c-black);
+    --ink-muted: var(--black-72);
+    --border-subtle: var(--emerald-15);
+    --border-strong: var(--emerald-32);
+
+    /* ── Teal Elevation Shadows (Zero Black) ── */
+    --shadow-xs: 0 2px 8px rgba(27, 166, 177, 0.08);
+    --shadow-sm: 0 8px 24px rgba(27, 166, 177, 0.12);
+    --shadow-md: 0 16px 42px rgba(27, 166, 177, 0.16);
+    --shadow-lg: 0 28px 68px rgba(27, 166, 177, 0.22);
+    --focus-ring: 0 0 0 3px rgba(27, 166, 177, 0.28);
+
+    /* ── Typography ── */
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* ── Radii & Spacing ── */
+    --r-xs: 8px;
+    --r-sm: 12px;
+    --r-md: 18px;
+    --r-lg: 26px;
+    --r-xl: 36px;
+    --r-pill: 999px;
+
+    --container-max: 1920px;
+    --section-py: clamp(2.65rem, 5.5vw, 6.25rem);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ── Base Reset ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: var(--c-linen);
+    color: var(--c-black);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 112px;
+    overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--c-linen);
+    color: var(--ink-body);
+    line-height: 1.65;
+    overflow-x: clip;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+::selection {
+    background-color: var(--c-emerald);
+    color: var(--c-linen);
+}
+
+/* ── Custom Two-Color Scrollbar ── */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--c-linen);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--emerald-32);
+    border: 2px solid var(--c-linen);
+    border-radius: var(--r-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--c-emerald);
+}
+
+/* ── Links, Media & Focus ── */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s var(--ease-out-expo), opacity 0.25s var(--ease-out-expo);
+}
+
+img,
+svg,
+iframe {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--c-emerald);
+    outline-offset: 2px;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Crisp Architectural Media Framing (100% Clear Hospital Photo Visibility) ── */
+.gm-duotone-wrap {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--emerald-06);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--emerald-22);
+}
+
+.gm-duotone-img {
+    transition: transform 0.85s var(--ease-out-expo);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gm-duotone-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.gm-duotone-wrap:hover .gm-duotone-img {
+    transform: scale(1.035);
+}
+
+/* ── Typography Scale (Black Text on White Surfaces) ── */
+h1, h2, h3, h4, .serif-display {
+    color: var(--c-black);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.display-xl {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.15rem, 5.2vw, 5.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+}
+
+.display-lg {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.78rem, 3.8vw, 3.65rem);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+}
+
+.display-md {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.42rem, 2.6vw, 2.5rem);
+    line-height: 1.16;
+    overflow-wrap: break-word;
+}
+
+.heading-md {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.12rem, 1.6vw, 1.45rem);
+    line-height: 1.28;
+}
+
+.heading-sm {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.35;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-black);
+    padding: 0.4rem 0.88rem;
+    border-radius: var(--r-pill);
+    background-color: var(--emerald-06);
+    border: 1px solid var(--emerald-15);
+}
+
+.eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--c-emerald);
+    flex-shrink: 0;
+}
+
+.lead-text {
+    font-size: clamp(1.04rem, 1.25vw, 1.18rem);
+    color: var(--ink-body);
+    line-height: 1.7;
+}
+
+.muted-text {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+}
+
+/* ── Dark Section Contextual Theme (#1ba6b1 Surface -> White Text) ── */
+.section-emerald {
+    background-color: var(--c-emerald);
+    color: var(--c-linen);
+    position: relative;
+}
+
+.section-emerald h1,
+.section-emerald h2,
+.section-emerald h3,
+.section-emerald h4,
+.section-emerald .serif-display,
+.gm-footer h1,
+.gm-footer h2,
+.gm-footer h3,
+.gm-footer h4,
+.gm-footer .serif-display,
+.symptom-result-panel h1,
+.symptom-result-panel h2,
+.symptom-result-panel h3,
+.symptom-result-panel h4,
+.symptom-result-panel .serif-display,
+.booking-summary-card h1,
+.booking-summary-card h2,
+.booking-summary-card h3,
+.booking-summary-card h4,
+.booking-summary-card .serif-display {
+    color: var(--c-linen);
+}
+
+.section-emerald .eyebrow,
+.gm-footer .eyebrow,
+.symptom-result-panel .eyebrow,
+.booking-summary-card .eyebrow {
+    color: var(--c-linen);
+    background-color: var(--linen-14);
+    border-color: var(--linen-36);
+}
+
+.section-emerald .eyebrow::before,
+.gm-footer .eyebrow::before,
+.symptom-result-panel .eyebrow::before,
+.booking-summary-card .eyebrow::before {
+    background-color: var(--c-linen);
+}
+
+.section-emerald .lead-text,
+.symptom-result-panel .lead-text,
+.booking-summary-card .lead-text {
+    color: var(--c-linen);
+}
+
+.section-emerald .muted-text,
+.symptom-result-panel .muted-text,
+.booking-summary-card .muted-text {
+    color: var(--linen-82);
+}
+
+/* ── Layout Containers & Grids ── */
+.gm-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(0.95rem, 2.6vw, 3rem);
+}
+
+.gm-section {
+    padding-block: var(--section-py);
+    position: relative;
+}
+
+.gm-section-tight {
+    padding-block: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3.15rem);
+}
+
+.section-header-copy {
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: flex-start;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
+}
+
+/* Subtle Architectural Dot Grid Pattern */
+.bg-architectural-grid {
+    background-image: radial-gradient(var(--emerald-15) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.section-emerald.bg-architectural-grid {
+    background-image: radial-gradient(var(--linen-14) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* ── Scroll Reveal Baseline ── */
+[data-reveal] {
+    will-change: transform, opacity;
+}
+
+/* ── Pulse Animation Keyframes ── */
+@keyframes gmSonar {
+    0% {
+        box-shadow: 0 0 0 0 var(--emerald-46);
+    }
+    70% {
+        box-shadow: 0 0 0 9px rgba(27, 166, 177, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(27, 166, 177, 0);
+    }
+}
+
+@keyframes gmSonarLinen {
+    0% {
+        box-shadow: 0 0 0 0 var(--linen-56);
+    }
+    70% {
+        box-shadow: 0 0 0 9px rgba(255, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+@keyframes gmMarquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes gmShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--c-emerald);
+    display: inline-block;
+    animation: gmSonar 2.2s infinite;
+    flex-shrink: 0;
+}
+
+.pulse-dot-linen {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--c-linen);
+    display: inline-block;
+    animation: gmSonarLinen 2.2s infinite;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 84px;
+    }
+}
+
+@media (max-width: 680px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+    }
+    .section-header {
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        padding: 0.34rem 0.72rem;
+    }
+    .lead-text {
+        font-size: 0.98rem;
+        line-height: 1.62;
+    }
+}
+

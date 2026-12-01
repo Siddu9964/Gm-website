@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /config/
+Disallow: /services/
+Disallow: /framework/
+Disallow: /shared/
+Disallow: /storage/
+Disallow: /frontend/
+Disallow: /bin/
+
+Sitemap: https://gmhospitals.com/sitemap.xml
+

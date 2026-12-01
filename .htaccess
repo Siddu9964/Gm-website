@@ -1,0 +1,28 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to internal microservice, framework, config & storage directories
+    RewriteRule ^(?:framework|services|shared|storage|config|bin|frontend)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:\.env|router\.php|composer\.(?:json|lock))$ - [F,L,NC]
+
+    # Route API Gateway requests
+    RewriteRule ^api(?:/(.*))?$ api/index.php [QSA,L]
+
+    # Safe HMS doctor image & upload bridge
+    RewriteRule ^hms-assets/(.+)$ hms-assets.php?path=$1 [QSA,L]
+
+    # Serve existing public assets directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route all frontend page requests to PHP View Controller
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+

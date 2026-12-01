@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+config/.env
+
+# Runtime storage & microservice state
+storage/*.json
+storage/continuity/*.json
+!storage/continuity/.htaccess
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
