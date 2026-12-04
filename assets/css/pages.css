@@ -5,15 +5,15 @@
 
 /* ── Homepage Architectural Hero ── */
 .hero-home {
-    padding-block: clamp(1.85rem, 3.2vw, 3rem) clamp(2.75rem, 4.5vw, 4.25rem);
+    padding-block: clamp(1.4rem, 2.5vw, 2.25rem) clamp(2rem, 3.2vw, 2.85rem);
     position: relative;
     overflow: hidden;
 }
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.04fr 0.96fr;
-    gap: clamp(2rem, 3.6vw, 4rem);
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: clamp(1.5rem, 3vw, 2.85rem);
     align-items: center;
 }
 
@@ -21,31 +21,31 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.35rem;
+    gap: 1rem;
 }
 
 .hero-cta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-top: 0.35rem;
+    gap: 0.75rem;
+    margin-top: 0.15rem;
 }
 
 .hero-trust-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 0.5rem;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
 }
 
 .hero-trust-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8rem;
+    gap: 0.4rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--c-black);
-    padding: 0.42rem 0.85rem;
+    padding: 0.34rem 0.72rem;
     border-radius: var(--r-pill);
     background-color: var(--emerald-06);
     border: 1px solid var(--emerald-15);
@@ -56,32 +56,33 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.75rem;
 }
 
 .hero-main-frame {
-    aspect-ratio: 16 / 10.2;
+    aspect-ratio: 16 / 9.4;
     width: 100%;
-    border-radius: var(--r-xl);
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
 }
 
 .hero-caption-strip {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
 }
 
 .hero-telemetry-card {
     background-color: var(--linen-96);
     color: var(--c-black);
     border: 1px solid var(--emerald-22);
-    border-radius: var(--r-md);
-    padding: 0.85rem 1.1rem;
+    border-radius: var(--r-sm);
+    padding: 0.72rem 0.85rem;
     box-shadow: var(--shadow-xs);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    min-width: 0;
 }
 
 .hero-telemetry-bottom {
@@ -92,13 +93,13 @@
 
 /* Instant Appointment Finder Dock */
 .hero-quick-book {
-    margin-top: clamp(2.25rem, 4vw, 3.25rem);
+    margin-top: clamp(1.5rem, 2.6vw, 2.15rem);
     background-color: var(--linen-96);
     color: var(--c-black);
     border: 1px solid var(--emerald-22);
-    border-radius: var(--r-lg);
-    padding: 1.25rem 1.5rem;
-    box-shadow: var(--shadow-md);
+    border-radius: var(--r-md);
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-sm);
 }
 
 .hero-quick-book-grid {
@@ -121,10 +122,425 @@
 }
 
 .stat-number {
-    font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 3.6vw, 3.25rem);
     line-height: 1;
+    letter-spacing: -0.03em;
     color: var(--c-linen);
+}
+
+/* ── Official Clinical Standards & Accreditations Strip ── */
+.clinical-standards-bar {
+    background-color: var(--c-linen);
+    border-bottom: 1px solid var(--emerald-15);
+    padding-block: 1rem;
+}
+
+.clinical-standards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.clinical-standard-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--r-sm);
+    background-color: var(--emerald-03);
+    border: 1px solid var(--emerald-15);
+}
+
+.clinical-standard-code {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--c-emerald);
+    text-transform: uppercase;
+}
+
+.clinical-standard-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-black);
+    line-height: 1.25;
+}
+
+/* ── High-Tech Medical Technology & Live Telemetry Showcase ── */
+.tech-system-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.tech-system-card {
+    background-color: var(--c-linen);
+    border: 1px solid var(--emerald-22);
+    border-top: 3px solid var(--c-emerald);
+    border-radius: var(--r-md);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    justify-content: space-between;
+    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), border-color 0.28s ease;
+}
+
+.tech-system-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--c-emerald);
+}
+
+.tech-spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--emerald-10);
+    font-size: 0.82rem;
+    color: var(--ink-body);
+}
+
+.tech-spec-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tech-spec-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background-color: var(--c-emerald);
+    flex-shrink: 0;
+}
+
+.live-telemetry-panel {
+    margin-top: 1.75rem;
+    background-color: var(--c-emerald);
+    color: var(--c-linen);
+    border-radius: var(--r-lg);
+    padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    box-shadow: var(--shadow-md);
+}
+
+.telemetry-bed-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.15rem;
+}
+
+.telemetry-bed-cell {
+    background-color: var(--linen-14);
+    border: 1px solid var(--linen-22);
+    border-radius: var(--r-md);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.telemetry-bar-track {
+    height: 5px;
+    border-radius: var(--r-pill);
+    background-color: var(--linen-22);
+    overflow: hidden;
+}
+
+.telemetry-bar-fill {
+    height: 100%;
+    background-color: var(--c-linen);
+    border-radius: var(--r-pill);
+    transition: width 0.8s var(--ease-out-expo);
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.05rem;
+}
+
+/* ── Hospital & Clinical Infrastructure Gallery + Lightbox ── */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.05rem;
+}
+
+.gallery-card {
+    background-color: var(--c-linen);
+    border: 1px solid var(--emerald-22);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.32s var(--ease-out-expo), box-shadow 0.32s var(--ease-out-expo), border-color 0.32s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--c-emerald);
+    box-shadow: var(--shadow-md);
+}
+
+.gallery-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--emerald-06);
+}
+
+.gallery-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease-out-expo);
+}
+
+.gallery-card:hover .gallery-media img {
+    transform: scale(1.05);
+}
+
+.gallery-tag {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    background-color: var(--linen-96);
+    color: var(--c-black);
+    border: 1px solid var(--emerald-22);
+}
+
+.gallery-zoom-badge {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--c-emerald);
+    color: var(--c-linen);
+    display: grid;
+    place-items: center;
+    opacity: 0.92;
+    transition: transform 0.25s ease;
+}
+
+.gallery-card:hover .gallery-zoom-badge {
+    transform: scale(1.08);
+}
+
+.gallery-body {
+    padding: 0.85rem 1rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.gallery-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--c-black);
+    line-height: 1.3;
+}
+
+.gallery-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.4;
+}
+
+.gm-lightbox-modal {
+    width: min(880px, 100%);
+    padding: 0;
+    overflow: hidden;
+}
+
+.gm-lightbox-stage {
+    position: relative;
+    background-color: var(--c-black);
+    aspect-ratio: 16 / 10;
+    max-height: 62vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gm-lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gm-lightbox-footer {
+    padding: 1rem 1.35rem;
+    background-color: var(--c-linen);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ── Dedicated Video Tours & Links Section ── */
+.video-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.video-card {
+    background-color: var(--c-linen);
+    color: var(--c-black);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--linen-36);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.video-thumb-link {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--c-black);
+}
+
+.video-thumb-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease-out-expo), opacity 0.3s ease;
+}
+
+.video-card:hover .video-thumb-link img {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.video-code-tag {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 0.2rem 0.52rem;
+    border-radius: 6px;
+    background-color: var(--linen-96);
+    color: var(--c-black);
+}
+
+.video-duration-tag {
+    position: absolute;
+    bottom: 0.65rem;
+    right: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.52rem;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.78);
+    color: var(--c-linen);
+}
+
+.video-play-btn {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--c-emerald);
+    color: var(--c-linen);
+    border: 2px solid var(--c-linen);
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.28s var(--ease-out-expo), background-color 0.28s ease;
+}
+
+.video-play-btn svg {
+    margin-left: 2px;
+}
+
+.video-card:hover .video-play-btn {
+    transform: scale(1.1);
+}
+
+.video-card-body {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+}
+
+.video-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.video-card-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--c-black);
+    line-height: 1.3;
+}
+
+.video-card-caption {
+    font-size: 0.81rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    flex: 1;
+}
+
+.video-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--emerald-10);
+}
+
+.gm-video-stage {
+    position: relative;
+    background-color: var(--c-black);
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+
+.gm-video-stage iframe,
+.gm-video-stage video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
 }
 
 /* ── Centre of Excellence Showcase (Infinite Auto-Scrolling Carousel) ── */
@@ -175,7 +591,7 @@
 
 .coe-slide {
     flex: 0 0 calc((100% - 5.25rem) / 4);
-    min-width: 220px;
+    min-width: 190px;
     display: flex;
     flex-direction: column;
 }
@@ -192,11 +608,11 @@
 
 .coe-box {
     width: 100%;
-    max-width: 268px;
+    max-width: 196px;
     aspect-ratio: 1 / 1;
     background-color: var(--emerald-06);
     border: 1px solid var(--emerald-22);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -208,16 +624,16 @@
 .coe-box::after {
     content: '';
     position: absolute;
-    inset: 16px;
+    inset: 12px;
     border: 2px solid var(--c-linen);
-    border-radius: var(--r-md);
+    border-radius: var(--r-sm);
     pointer-events: none;
     transition: border-color 0.38s var(--ease-out-expo), inset 0.38s var(--ease-out-expo);
 }
 
 .coe-box-icon {
-    width: 88px;
-    height: 88px;
+    width: 68px;
+    height: 68px;
     object-fit: contain;
     position: relative;
     z-index: 2;
@@ -474,8 +890,9 @@
     border-radius: 50%;
     background-color: var(--c-emerald);
     color: var(--c-linen);
-    font-family: var(--font-serif);
-    font-size: 2.1rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.9rem;
     display: grid;
     place-items: center;
     border: 2px solid var(--linen-56);
@@ -572,15 +989,17 @@
 }
 
 .check-list li::before {
-    content: '✦';
-    color: var(--c-emerald);
-    font-size: 0.8rem;
-    margin-top: 0.2rem;
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background-color: var(--c-emerald);
+    margin-top: 0.48rem;
     flex-shrink: 0;
 }
 
 .section-emerald .check-list li::before {
-    color: var(--c-linen);
+    background-color: var(--c-linen);
 }
 
 /* ── Preventive Health Checkup Package Cards ── */
@@ -598,8 +1017,10 @@
 }
 
 .package-price-now {
-    font-family: var(--font-serif);
-    font-size: 2.35rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -0.025em;
     color: var(--c-black);
     line-height: 1;
 }
@@ -901,9 +1322,20 @@
     .page-hero-split {
         grid-template-columns: 1fr;
     }
-    .stats-band {
+    .stats-band,
+    .tech-system-grid,
+    .telemetry-bed-grid,
+    .packages-grid,
+    .gallery-grid,
+    .video-gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.15rem;
+        gap: 1rem;
+    }
+    .clinical-standards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .hero-caption-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .stat-tile {
         padding: 1.15rem 1.25rem;
@@ -996,7 +1428,13 @@
     .hero-quick-book-grid {
         grid-template-columns: 1fr;
     }
-    .hero-caption-strip {
+    .hero-caption-strip,
+    .clinical-standards-grid,
+    .tech-system-grid,
+    .telemetry-bed-grid,
+    .packages-grid,
+    .gallery-grid,
+    .video-gallery-grid {
         grid-template-columns: 1fr;
     }
     .doc-profile-hero {

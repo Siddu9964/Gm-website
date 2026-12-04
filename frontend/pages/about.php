@@ -3,13 +3,17 @@
 declare(strict_types=1);
 
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 use GM\Shared\Icons\SvgIcon;
 
+/** @var string $lang */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
 $asset = static fn (string $p): string => ViewHelper::asset($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $hospital = $bootstrap['hospital'] ?? [
     'motto' => 'Quality is never an accident. It is the result of planning, teamwork, and a commitment to excellence.',
@@ -28,7 +32,7 @@ $pillars = [
     [
         'icon' => 'compass',
         'title' => 'Our Mission',
-        'body' => 'To bridge community healthcare gaps by uniting advanced surgical & diagnostic technology with genuine professional courtesy, privacy, and transparent pricing.',
+        'body' => 'To bridge community healthcare gaps by uniting advanced surgical & diagnostic technology with standardized clinical ethics, patient privacy, and transparent pricing.',
     ],
     [
         'icon' => 'landmark',
@@ -71,12 +75,12 @@ $safetyProtocols = [
     <div class="grid-2" style="align-items: center; gap: 2.5rem;">
       <div class="gm-reveal gm-reveal-up">
         <span class="eyebrow">A Unit of GM Group · Legacy Since 1958</span>
-        <h1 class="display-xl" style="margin-top: 0.9rem;">
-          Transforming community healthcare in West Bengaluru.
+        <h1 class="display-xl" style="margin-top: 0.9rem;" data-i18n="about_title">
+          <?= $e($t('about_title')) ?>
         </h1>
         <p class="lead-text" style="margin-top: 1.15rem;">
           GM Hospitals brings structured tertiary-grade clinical protocols, ethical medical
-          practice, and deep human warmth to families across Nagarabhavi, Basaveshwaranagar,
+          practice, and evidence-based clinical care to families across Nagarabhavi, Basaveshwaranagar,
           and surrounding West Bengaluru neighborhoods.
         </p>
       </div>
@@ -140,7 +144,7 @@ $safetyProtocols = [
       <?php foreach ((array) ($hospital['leadership'] ?? []) as $idx => $leader): ?>
         <div class="gm-reveal gm-reveal-up" style="display: flex; transition-delay: <?= $idx * 0.1 ?>s;">
           <div class="gm-spotlight-card gm-card" style="justify-content: space-between; gap: 1.5rem; width: 100%;">
-            <p class="lead-text" style="font-family: var(--font-serif); font-size: 1.55rem; line-height: 1.35; color: var(--c-black);">
+            <p class="lead-text" style="font-family: var(--font-display); font-weight: 600; font-size: 1.22rem; line-height: 1.5; color: var(--c-black);">
               “<?= $e($leader['quote']) ?>”
             </p>
             <div style="display: flex; align-items: center; gap: 0.9rem; padding-top: 1rem; border-top: 1px solid var(--emerald-15);">

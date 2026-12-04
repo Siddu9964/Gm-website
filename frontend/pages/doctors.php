@@ -3,14 +3,18 @@
 declare(strict_types=1);
 
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 
 require_once GMW_ROOT . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'doctor_card.php';
 
 /** @var string $branch */
+/** @var string $lang */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $allDoctors = $bootstrap['doctors'] ?? [];
 $specialties = $bootstrap['specialties'] ?? [];
@@ -55,8 +59,8 @@ $quickSpecs = [
     <div class="gm-reveal gm-reveal-up page-hero-split">
       <div>
         <span class="eyebrow">Live Specialist Roster · <span data-branch-short><?= $e($bInfo['short_name']) ?></span> Campus</span>
-        <h1 class="display-lg" style="margin-top: 0.8rem;">
-          Consult with experienced medical &amp; surgical specialists.
+        <h1 class="display-lg" style="margin-top: 0.8rem;" data-i18n="doctors_title">
+          <?= $e($t('doctors_title')) ?>
         </h1>
       </div>
       <p class="muted-text" style="font-size: 0.98rem;">

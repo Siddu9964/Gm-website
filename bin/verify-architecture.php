@@ -227,6 +227,7 @@ $routesToCheck = [
     '/doctors' => ['Consult with experienced medical', 200],
     '/doctors/DOC-1001' => ['Dr. Gajendra K.', 200],
     '/facilities' => ['Inpatient Wards, Suites &amp; ICU Availability', 200],
+    '/gallery' => ['Hospital photo &amp; video gallery.', 200],
     '/services' => ['Diagnostic Test &amp; Scan Directory', 200],
     '/patient-resources' => ['Track Your OPD Token Online', 200],
     '/book-appointment' => ['Schedule your specialist consultation.', 200],
@@ -262,6 +263,23 @@ $apacheOut = shell_exec('php ' . escapeshellarg($tmpApache));
 assert_true(
     is_string($apacheOut) && str_contains($apacheOut, '/gm_website/assets/css/tokens.css') && str_contains($apacheOut, '"/gm_website/api"'),
     'XAMPP /gm_website base path auto-detection prefixes CSS/JS/API URLs properly'
+);
+
+// Verify Kannada (kn) SSR rendering via ?lang=kn
+$knRunner = '<?php ' .
+    '$_SERVER["REQUEST_METHOD"]="GET";' .
+    '$_SERVER["REQUEST_URI"]="/?lang=kn";' .
+    '$_GET["lang"]="kn";' .
+    '$_SERVER["DOCUMENT_ROOT"]=' . var_export(GMW_ROOT, true) . ';' .
+    '$_SERVER["SCRIPT_NAME"]="/index.php";' .
+    'require ' . var_export(GMW_ROOT . DIRECTORY_SEPARATOR . 'index.php', true) . ';';
+$tmpKn = tempnam(sys_get_temp_dir(), 'gm_kn_');
+file_put_contents($tmpKn, $knRunner);
+$knOut = shell_exec('php ' . escapeshellarg($tmpKn));
+@unlink($tmpKn);
+assert_true(
+    is_string($knOut) && str_contains($knOut, '<html lang="kn">') && str_contains($knOut, 'ನಿಖರ ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆ.'),
+    'Kannada (?lang=kn) SSR renders localized headings and lang="kn"'
 );
 
 echo "\nSummary: {$passes} passed, {$failures} failed.\n";

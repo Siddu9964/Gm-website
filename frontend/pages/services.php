@@ -6,11 +6,13 @@ use GM\Shared\Helpers\ViewHelper;
 use GM\Shared\Icons\SvgIcon;
 
 /** @var array<string, mixed> $pageData */
+/** @var array<string, mixed> $bootstrap */
 
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
 
 $diagnostics = $pageData['diagnostics'] ?? [];
+$healthPackages = $bootstrap['health_packages'] ?? [];
 
 $serviceStreams = [
     [
@@ -151,7 +153,7 @@ $serviceStreams = [
           <?php foreach ($diagnostics as $dg): ?>
             <?php $price = (float) ($dg['price'] ?? 0); ?>
             <tr>
-              <td data-label="Code"><strong><?= $e($dg['service_id']) ?></strong></td>
+              <td data-label="Code"><strong class="mono-code"><?= $e($dg['service_id']) ?></strong></td>
               <td data-label="Test / Procedure" style="font-weight: 700; color: var(--c-black);"><?= $e($dg['name']) ?></td>
               <td data-label="Department">
                 <span class="gm-badge <?= ($dg['category'] ?? '') === 'RADIOLOGY' ? 'gm-badge-solid' : 'gm-badge-tonal' ?>">
@@ -169,6 +171,54 @@ $serviceStreams = [
     </div>
   </div>
 </section>
+
+<?php if ($healthPackages !== []): ?>
+  <section class="gm-section" style="padding-top: 0;" id="health-packages">
+    <div class="gm-container">
+      <div class="gm-reveal gm-reveal-up section-header">
+        <div class="section-header-copy">
+          <span class="eyebrow">Preventive &amp; Executive Diagnostics</span>
+          <h2 class="display-lg">Preventive Health Checkup Packages</h2>
+          <p class="lead-text">
+            Comprehensive pathology, cardiac, and imaging screening bundles with physician
+            consultation and same-day verified LIS reporting.
+          </p>
+        </div>
+      </div>
+
+      <div class="packages-grid">
+        <?php foreach ($healthPackages as $idx => $pkg): ?>
+          <article class="gm-reveal gm-reveal-up gm-spotlight-card gm-card package-card" style="transition-delay: <?= $idx * 0.06 ?>s;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                <span class="tech-code-tag"><?= $e($pkg['code']) ?></span>
+                <span class="gm-badge gm-badge-tonal"><?= $e($pkg['badge']) ?></span>
+              </div>
+              <h3 class="heading-md" style="margin-bottom: 0.75rem;"><?= $e($pkg['title']) ?></h3>
+              <div class="package-price-row tabular-nums">
+                <span class="package-price-now">₹<?= number_format((int) $pkg['price_now']) ?></span>
+                <span class="package-price-was">₹<?= number_format((int) $pkg['price_was']) ?></span>
+              </div>
+              <ul class="check-list" style="margin-top: 0.9rem;">
+                <?php foreach ((array) ($pkg['includes'] ?? []) as $inc): ?>
+                  <li style="font-size: 0.84rem;"><?= $e($inc) ?></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+            <a
+              href="<?= $e($url('/book-appointment')) ?>?reason=<?= $e(rawurlencode((string) $pkg['title'])) ?>"
+              class="btn btn-primary btn-sm"
+              style="width: 100%;"
+            >
+              <?= SvgIcon::render('calendar-plus', 15) ?>
+              <span>Book Screening</span>
+            </a>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+<?php endif; ?>
 
 <script>
   window.GM_INITIAL_DIAGNOSTICS = <?= ViewHelper::jsonForScript(['items' => $diagnostics]) ?>;

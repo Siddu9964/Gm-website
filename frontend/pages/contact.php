@@ -3,13 +3,17 @@
 declare(strict_types=1);
 
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 use GM\Shared\Icons\SvgIcon;
 
 /** @var string $branch */
+/** @var string $lang */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $branches = $bootstrap['branches'] ?? [];
 ?>
@@ -23,9 +27,9 @@ $branches = $bootstrap['branches'] ?? [];
     </nav>
     <div class="page-hero-split">
       <div>
-        <span class="eyebrow">24*7 Emergency &amp; Patient Relations</span>
-        <h1 class="display-xl" style="margin-top: 0.9rem;">
-          Reach GM Hospitals anytime, day or night.
+        <span class="eyebrow" data-i18n="contact_eyebrow"><?= $e($t('contact_eyebrow')) ?></span>
+        <h1 class="display-xl" style="margin-top: 0.9rem;" data-i18n="contact_title">
+          <?= $e($t('contact_title')) ?>
         </h1>
       </div>
       <p class="lead-text">
@@ -100,7 +104,7 @@ $branches = $bootstrap['branches'] ?? [];
         <span class="eyebrow" style="align-self: flex-start; margin-bottom: 0.85rem;">
           Patient Relations Desk
         </span>
-        <h2 class="display-md">Send an Inquiry or Request a Callback</h2>
+        <h2 class="display-md" data-i18n="contact_form_title"><?= $e($t('contact_form_title')) ?></h2>
         <p class="muted-text" style="margin-top: 0.4rem; margin-bottom: 1.5rem;">
           For non-emergency queries, second-opinion requests, corporate health tie-ups, or
           feedback, write to us below.
@@ -157,8 +161,8 @@ $branches = $bootstrap['branches'] ?? [];
 
       <aside class="booking-summary-card" style="position: static;">
         <span class="eyebrow">Medical Emergency?</span>
-        <h3 class="serif-display" style="font-size: 2rem; color: var(--c-linen); margin-top: 0.75rem;">
-          Do not wait on web forms for acute symptoms.
+        <h3 class="serif-display" style="font-size: 2rem; color: var(--c-linen); margin-top: 0.75rem;" data-i18n="contact_er_title">
+          <?= $e($t('contact_er_title')) ?>
         </h3>
         <p style="color: var(--linen-82); font-size: 0.9rem; margin-top: 0.65rem;">
           For chest pain, stroke signs, breathlessness, trauma, or high fever, call our 24*7

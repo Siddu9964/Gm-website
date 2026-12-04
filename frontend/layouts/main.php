@@ -3,18 +3,22 @@
 declare(strict_types=1);
 
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 use GM\Shared\Icons\SvgIcon;
 
 /** @var string $branch */
+/** @var string $lang */
 /** @var string $routePath */
 /** @var string $pageTitle */
 /** @var string $pageContent */
 /** @var string|null $pageScript */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
 $asset = static fn (string $p): string => ViewHelper::asset($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $specialties = $bootstrap['specialties'] ?? [];
 $branches = $bootstrap['branches'] ?? [];
@@ -34,14 +38,14 @@ $bInfo = $branches[$branch] ?? $branches['nagarabhavi'] ?? [
 ];
 
 $navItems = [
-    ['to' => '/', 'label' => 'Home', 'end' => true, 'hasMega' => false],
-    ['to' => '/about', 'label' => 'About', 'end' => false, 'hasMega' => false],
-    ['to' => '/departments', 'label' => 'Specialties', 'end' => false, 'hasMega' => true],
-    ['to' => '/doctors', 'label' => 'Doctors', 'end' => false, 'hasMega' => false],
-    ['to' => '/facilities', 'label' => 'Facilities', 'end' => false, 'hasMega' => false],
-    ['to' => '/services', 'label' => 'Services', 'end' => false, 'hasMega' => false],
-    ['to' => '/patient-resources', 'label' => 'Patient Guide', 'end' => false, 'hasMega' => false],
-    ['to' => '/contact', 'label' => 'Contact', 'end' => false, 'hasMega' => false],
+    ['to' => '/', 'label' => $t('nav_home'), 'i18n' => 'nav_home', 'end' => true, 'hasMega' => false],
+    ['to' => '/about', 'label' => $t('nav_about'), 'i18n' => 'nav_about', 'end' => false, 'hasMega' => false],
+    ['to' => '/departments', 'label' => $t('nav_specialties'), 'i18n' => 'nav_specialties', 'end' => false, 'hasMega' => true],
+    ['to' => '/doctors', 'label' => $t('nav_doctors'), 'i18n' => 'nav_doctors', 'end' => false, 'hasMega' => false],
+    ['to' => '/facilities', 'label' => $t('nav_facilities'), 'i18n' => 'nav_facilities', 'end' => false, 'hasMega' => false],
+    ['to' => '/gallery', 'label' => $t('nav_gallery'), 'i18n' => 'nav_gallery', 'end' => false, 'hasMega' => false],
+    ['to' => '/patient-resources', 'label' => $t('nav_patient_guide'), 'i18n' => 'nav_patient_guide', 'end' => false, 'hasMega' => false],
+    ['to' => '/contact', 'label' => $t('nav_contact'), 'i18n' => 'nav_contact', 'end' => false, 'hasMega' => false],
 ];
 
 $isNavActive = static function (string $to, bool $exact) use ($routePath): bool {
@@ -52,7 +56,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
 };
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $e($lang) ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -65,7 +69,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="<?= $e($asset('assets/css/tokens.css')) ?>" />
@@ -84,20 +88,22 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
     <div class="gm-container gm-topbar-inner">
       <div class="gm-topbar-left">
         <div class="branch-switcher" role="group" aria-label="Select GM Hospitals Campus">
-          <span class="branch-switcher-label">Campus:</span>
+          <span class="branch-switcher-label" data-i18n="campus_label"><?= $e($t('campus_label')) ?></span>
           <button
             type="button"
             class="branch-btn <?= $branch === 'nagarabhavi' ? 'is-active' : '' ?>"
             data-branch-switch="nagarabhavi"
+            data-i18n="branch_nagarabhavi"
           >
-            Nagarabhavi
+            <?= $e($t('branch_nagarabhavi')) ?>
           </button>
           <button
             type="button"
             class="branch-btn <?= $branch === 'basaveshwaranagar' ? 'is-active' : '' ?>"
             data-branch-switch="basaveshwaranagar"
+            data-i18n="branch_basaveshwaranagar"
           >
-            Basaveshwaranagar
+            <?= $e($t('branch_basaveshwaranagar')) ?>
           </button>
         </div>
 
@@ -108,21 +114,40 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
         >
           <span class="pulse-dot-linen"></span>
           <span>
-            <span class="topbar-er-prefix">24*7 Emergency: </span>
+            <span class="topbar-er-prefix" data-i18n="er_prefix"><?= $e($t('er_prefix')) ?></span>
             <strong data-branch-landline><?= $e($bInfo['landline']) ?></strong>
           </span>
         </a>
+
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button
+            type="button"
+            class="lang-btn <?= $lang === 'en' ? 'is-active' : '' ?>"
+            data-lang-switch="en"
+            aria-pressed="<?= $lang === 'en' ? 'true' : 'false' ?>"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn <?= $lang === 'kn' ? 'is-active' : '' ?>"
+            data-lang-switch="kn"
+            aria-pressed="<?= $lang === 'kn' ? 'true' : 'false' ?>"
+          >
+            ಕನ್ನಡ
+          </button>
+        </div>
       </div>
 
       <div class="gm-topbar-right">
         <a href="<?= $e($url('/patient-resources')) ?>#live-token" class="topbar-link">
           <?= SvgIcon::render('radio', 14) ?>
-          <span>Live OPD Token</span>
+          <span data-i18n="topbar_live_token"><?= $e($t('topbar_live_token')) ?></span>
         </a>
         <span class="topbar-divider"></span>
         <a href="<?= $e($url('/facilities')) ?>#bed-availability" class="topbar-link">
           <?= SvgIcon::render('bed', 14) ?>
-          <span>Live Bed Status</span>
+          <span data-i18n="topbar_live_beds"><?= $e($t('topbar_live_beds')) ?></span>
         </a>
         <span class="topbar-divider"></span>
         <a
@@ -131,7 +156,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
           title="GM_HMS Clinical & Staff Console"
         >
           <?= SvgIcon::render('shield-check', 14) ?>
-          <span>Staff HMS Login</span>
+          <span data-i18n="topbar_staff_hms"><?= $e($t('topbar_staff_hms')) ?></span>
         </a>
       </div>
     </div>
@@ -150,7 +175,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
           />
         </div>
         <div class="gm-brand-text">
-          <span class="gm-brand-title">GM Hospitals</span>
+          <span class="gm-brand-title" data-i18n="brand_title"><?= $e($t('brand_title')) ?></span>
           <span class="gm-brand-sub" data-branch-subtitle><?= $e($bInfo['short_name']) ?> · Bengaluru</span>
         </div>
       </a>
@@ -167,7 +192,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
               class="gm-nav-link <?= $active ? 'is-active' : '' ?>"
             >
               <span class="gm-nav-dot" aria-hidden="true"></span>
-              <span class="gm-nav-label"><?= $e($item['label']) ?></span>
+              <span class="gm-nav-label" data-i18n="<?= $e($item['i18n']) ?>"><?= $e($item['label']) ?></span>
               <?php if ($item['hasMega']): ?>
                 <?= SvgIcon::render('chevron-down', 14, 'gm-nav-chevron') ?>
               <?php endif; ?>
@@ -219,12 +244,11 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
           aria-label="Search Doctors, Specialties and Diagnostics"
         >
           <?= SvgIcon::render('search', 15, '', 'color: var(--c-emerald);') ?>
-          <span class="gm-search-label">Search</span>
-          <span class="gm-kbd-hint">Ctrl K</span>
+          <span class="gm-search-label" data-i18n="search_label"><?= $e($t('search_label')) ?></span>
         </button>
         <a href="<?= $e($url('/book-appointment')) ?>" class="btn btn-primary btn-sm gm-header-cta">
           <?= SvgIcon::render('calendar-plus', 16) ?>
-          <span>Book Appointment</span>
+          <span data-i18n="book_appointment"><?= $e($t('book_appointment')) ?></span>
         </a>
         <button
           type="button"
@@ -241,25 +265,25 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
   <!-- Full-Screen Mobile Architectural Drawer -->
   <aside class="gm-mobile-drawer" id="gm-mobile-drawer" aria-hidden="true">
     <div style="display: flex; justify-content: space-between; align-items: center;">
-      <span class="serif-display" style="font-size: 1.7rem; color: var(--c-linen);">
-        GM Hospitals
+      <span class="gm-brand-title" style="color: var(--c-linen);" data-i18n="brand_title">
+        <?= $e($t('brand_title')) ?>
       </span>
       <button type="button" class="btn btn-ghost-linen btn-sm" id="gm-drawer-close">
         <?= SvgIcon::render('x', 16) ?>
-        <span>Close</span>
+        <span data-i18n="close_label"><?= $e($t('close_label')) ?></span>
       </button>
     </div>
 
     <div class="gm-drawer-campus">
       <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--linen-82);">
-        <span>Active Hospital Campus</span>
+        <span data-i18n="active_campus_label"><?= $e($t('active_campus_label')) ?></span>
         <button
           type="button"
           id="gm-drawer-search"
           style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--c-linen); font-weight: 700;"
         >
           <?= SvgIcon::render('search', 14) ?>
-          <span>Quick Search</span>
+          <span data-i18n="quick_search"><?= $e($t('quick_search')) ?></span>
         </button>
       </div>
       <div class="gm-drawer-campus-btns">
@@ -267,15 +291,33 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
           type="button"
           class="gm-drawer-campus-btn <?= $branch === 'nagarabhavi' ? 'is-active' : '' ?>"
           data-branch-switch="nagarabhavi"
+          data-i18n="branch_nagarabhavi"
         >
-          Nagarabhavi
+          <?= $e($t('branch_nagarabhavi')) ?>
         </button>
         <button
           type="button"
           class="gm-drawer-campus-btn <?= $branch === 'basaveshwaranagar' ? 'is-active' : '' ?>"
           data-branch-switch="basaveshwaranagar"
+          data-i18n="branch_basaveshwaranagar"
         >
-          Basaveshwaranagar
+          <?= $e($t('branch_basaveshwaranagar')) ?>
+        </button>
+      </div>
+      <div class="gm-drawer-campus-btns" style="margin-top: 0.15rem;">
+        <button
+          type="button"
+          class="gm-drawer-campus-btn <?= $lang === 'en' ? 'is-active' : '' ?>"
+          data-lang-switch="en"
+        >
+          English (EN)
+        </button>
+        <button
+          type="button"
+          class="gm-drawer-campus-btn <?= $lang === 'kn' ? 'is-active' : '' ?>"
+          data-lang-switch="kn"
+        >
+          ಕನ್ನಡ (KN)
         </button>
       </div>
     </div>
@@ -288,7 +330,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
           style="--nav-i: <?= $idx ?>;"
           class="gm-mobile-nav-pill <?= $active ? 'is-active' : '' ?>"
         >
-          <span class="gm-mobile-nav-label"><?= $e($item['label']) ?></span>
+          <span class="gm-mobile-nav-label" data-i18n="<?= $e($item['i18n']) ?>"><?= $e($item['label']) ?></span>
           <span class="gm-mobile-nav-arrow">
             <?= SvgIcon::render('arrow-up-right', 17) ?>
           </span>
@@ -299,10 +341,10 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
     <div style="display: flex; flex-direction: column; gap: 0.75rem;">
       <a href="<?= $e($url('/book-appointment')) ?>" class="btn btn-linen btn-lg" style="width: 100%;">
         <?= SvgIcon::render('calendar-plus', 18) ?>
-        <span>Book OPD Appointment</span>
+        <span data-i18n="book_opd_appointment"><?= $e($t('book_opd_appointment')) ?></span>
       </a>
       <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--linen-82);">
-        <span>24*7 Emergency: <span data-branch-landline><?= $e($bInfo['landline']) ?></span></span>
+        <span><span data-i18n="er_prefix"><?= $e($t('er_prefix')) ?></span><span data-branch-landline><?= $e($bInfo['landline']) ?></span></span>
         <a href="<?= $e($hospital['hms_login_url'] ?? 'http://localhost/GM_HMS/login.php') ?>" style="text-decoration: underline;">
           Staff HMS
         </a>
@@ -314,19 +356,19 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
   <div class="gm-mobile-dock" role="navigation" aria-label="Mobile Quick Actions">
     <a href="tel:<?= $e($bInfo['emergency_tel']) ?>" class="gm-dock-item" data-branch-emergency-link>
       <?= SvgIcon::render('phone-call', 18) ?>
-      <span>24*7 ER</span>
+      <span data-i18n="dock_er"><?= $e($t('dock_er')) ?></span>
     </a>
     <a href="<?= $e($url('/doctors')) ?>" class="gm-dock-item">
       <?= SvgIcon::render('stethoscope', 18) ?>
-      <span>Doctors</span>
+      <span data-i18n="dock_doctors"><?= $e($t('dock_doctors')) ?></span>
     </a>
     <a href="<?= $e($url('/book-appointment')) ?>" class="gm-dock-item is-primary">
       <?= SvgIcon::render('calendar-check', 18) ?>
-      <span>Book Now</span>
+      <span data-i18n="dock_book"><?= $e($t('dock_book')) ?></span>
     </a>
     <a href="<?= $e($url('/contact')) ?>" class="gm-dock-item">
       <?= SvgIcon::render('map-pin', 18) ?>
-      <span>Locations</span>
+      <span data-i18n="dock_locations"><?= $e($t('dock_locations')) ?></span>
     </a>
   </div>
 
@@ -350,7 +392,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
                 <span>24*7 Emergency</span>
               </span>
             </div>
-            <h3 class="serif-display" style="font-size: 1.65rem; color: var(--c-linen); margin-top: 0.25rem;">
+            <h3 class="heading-md" style="font-size: 1.35rem; color: var(--c-linen); margin-top: 0.25rem;">
               <?= $e($b['name']) ?>
             </h3>
             <p style="font-size: 0.9rem; color: var(--linen-82);"><?= $e($b['address']) ?></p>
@@ -379,7 +421,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
               <img src="<?= $e($asset('assets/images/gm-logo.png')) ?>" alt="GM Hospitals Logo" width="46" height="46" />
             </div>
             <div>
-              <div class="serif-display" style="font-size: 1.65rem; color: var(--c-linen); line-height: 1.05;">
+              <div class="gm-brand-title" style="font-size: 1.45rem; color: var(--c-linen); line-height: 1.08;">
                 GM Hospitals
               </div>
               <div style="font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--linen-72);">
@@ -399,7 +441,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
         </div>
 
         <div>
-          <div class="gm-footer-title">Centre of Excellence</div>
+          <div class="gm-footer-title" data-i18n="footer_coe"><?= $e($t('footer_coe')) ?></div>
           <ul class="gm-footer-links">
             <?php foreach (array_slice($specialties, 0, 7) as $spec): ?>
               <li>
@@ -413,11 +455,10 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
         </div>
 
         <div>
-          <div class="gm-footer-title">Patient Services</div>
+          <div class="gm-footer-title" data-i18n="footer_services"><?= $e($t('footer_services')) ?></div>
           <ul class="gm-footer-links">
             <li><a href="<?= $e($url('/book-appointment')) ?>">Book OPD Appointment</a></li>
             <li><a href="<?= $e($url('/doctors')) ?>">Find a Specialist Doctor</a></li>
-            <li><a href="<?= $e($url('/services')) ?>">Medical &amp; Surgical Services</a></li>
             <li><a href="<?= $e($url('/services')) ?>#diagnostics-explorer">Diagnostic &amp; CT Catalog</a></li>
             <li><a href="<?= $e($url('/facilities')) ?>#bed-availability">Live Ward &amp; ICU Bed Status</a></li>
             <li><a href="<?= $e($url('/patient-resources')) ?>#live-token">Live OPD Token Tracker</a></li>
@@ -425,10 +466,12 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
         </div>
 
         <div>
-          <div class="gm-footer-title">Institution &amp; HMS</div>
+          <div class="gm-footer-title" data-i18n="footer_institution"><?= $e($t('footer_institution')) ?></div>
           <ul class="gm-footer-links">
             <li><a href="<?= $e($url('/about')) ?>">About GM Hospitals &amp; GM Group</a></li>
             <li><a href="<?= $e($url('/facilities')) ?>">Laminar-Flow OT &amp; ICU</a></li>
+            <li><a href="<?= $e($url('/gallery')) ?>">Photo &amp; Video Gallery</a></li>
+            <li><a href="<?= $e($url('/gallery')) ?>#video-gallery">Hospital Video Walkthroughs</a></li>
             <li><a href="<?= $e($url('/patient-resources')) ?>#insurance-desk">Cashless Insurance &amp; TPAs</a></li>
             <li><a href="<?= $e($url('/patient-resources')) ?>#patient-charter">Patient Rights &amp; Charter</a></li>
             <li><a href="<?= $e($url('/contact')) ?>">24*7 Emergency &amp; Locations</a></li>
@@ -443,7 +486,7 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
         </div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <span>Nagarabhavi · Basaveshwaranagar, Bengaluru</span>
-          <span>PHP Microservices · Connected to GM_HMS MySQL</span>
+          <span>GM_HMS Connected · Clinical Microservices Architecture</span>
         </div>
       </div>
     </div>
@@ -451,16 +494,16 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
 
   <!-- Floating Quick Find & Scroll Top Bar -->
   <div class="gm-floating-quickbar no-print" id="gm-floating-quickbar">
-    <button type="button" class="gm-quickbar-btn" data-open-search title="Quick Clinical Search (Ctrl+K)">
+    <button type="button" class="gm-quickbar-btn" data-open-search title="Quick Clinical Search">
       <?= SvgIcon::render('search', 16) ?>
-      <span>Quick Find</span>
+      <span data-i18n="quick_find"><?= $e($t('quick_find')) ?></span>
     </button>
     <button type="button" class="gm-quickbar-top" id="gm-scroll-top-btn" aria-label="Scroll back to top" title="Back to top">
       ↑
     </button>
   </div>
 
-  <!-- Global Search Modal (Ctrl+K) -->
+  <!-- Global Search Modal -->
   <div
     class="gm-modal-backdrop"
     id="gm-search-modal-backdrop"
@@ -483,6 +526,68 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
     </div>
   </div>
 
+  <!-- Global Gallery Lightbox Modal -->
+  <div
+    class="gm-modal-backdrop"
+    id="gm-lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Hospital Infrastructure Photo Preview"
+  >
+    <div class="gm-modal gm-lightbox-modal">
+      <div class="gm-lightbox-stage">
+        <img src="" alt="" id="gm-lightbox-img" />
+      </div>
+      <div class="gm-lightbox-footer">
+        <div>
+          <span class="tech-code-tag" id="gm-lightbox-tag">CLINICAL UNIT</span>
+          <h3 class="heading-md" id="gm-lightbox-title" style="margin-top: 0.4rem;"></h3>
+          <p class="muted-text" id="gm-lightbox-caption" style="margin-top: 0.15rem;"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="gm-lightbox-prev" aria-label="Previous photo">
+            <?= SvgIcon::render('chevron-left', 16) ?>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="gm-lightbox-next" aria-label="Next photo">
+            <?= SvgIcon::render('chevron-right', 16) ?>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="gm-lightbox-close">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Gallery Video Player Modal -->
+  <div
+    class="gm-modal-backdrop"
+    id="gm-video-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Hospital Clinical Video Tour"
+  >
+    <div class="gm-modal gm-lightbox-modal">
+      <div class="gm-video-stage" id="gm-video-stage"></div>
+      <div class="gm-lightbox-footer">
+        <div>
+          <span class="tech-code-tag" id="gm-video-code">VID-01</span>
+          <h3 class="heading-md" id="gm-video-title" style="margin-top: 0.4rem;"></h3>
+          <p class="muted-text" id="gm-video-caption" style="margin-top: 0.15rem;"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="gm-video-ext">
+            <span>Open Link</span>
+            <?= SvgIcon::render('arrow-up-right', 15) ?>
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" id="gm-video-close">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Stack -->
   <div class="gm-toast-stack" id="gm-toast-stack" aria-live="polite"></div>
 
@@ -492,9 +597,11 @@ $isNavActive = static function (string $to, bool $exact) use ($routePath): bool 
         'basePath' => ViewHelper::basePath(),
         'apiBase' => ViewHelper::url('/api'),
         'branch' => $branch,
+        'lang' => $lang,
         'route' => $routePath,
         'todayIst' => \GM\Shared\Helpers\BranchHelper::todayIsoIst(),
     ]) ?>;
+    window.GM_I18N = <?= ViewHelper::jsonForScript(Translator::dictionary()) ?>;
     window.GM_BOOTSTRAP = <?= ViewHelper::jsonForScript($bootstrap) ?>;
   </script>
   <script src="<?= $e($asset('assets/js/icons.js')) ?>"></script>

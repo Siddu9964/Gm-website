@@ -328,13 +328,14 @@
         return '<li style="font-size:0.86rem;">' + GM.escapeHtml(p) + '</li>';
       }).join('');
       var techs = (spec.technology || []).map(function (t) {
-        return '<span class="dept-tech-pill">✦ ' + GM.escapeHtml(t) + '</span>';
+        return '<span class="dept-tech-pill">+ ' + GM.escapeHtml(t) + '</span>';
       }).join('');
 
       deptStage.innerHTML =
         '<div class="dept-stage-banner section-emerald bg-architectural-grid">' +
         '<div class="dept-stage-banner-watermark tabular-nums">' + String(globalNum || 1).padStart(2, '0') + '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.9rem;">' +
+        '<span class="tech-code-tag">' + GM.escapeHtml(spec.code || ('DEPT-' + String(globalNum || 1).padStart(3, '0'))) + '</span>' +
         '<span class="eyebrow">' + GM.escapeHtml(spec.category) + '</span>' +
         '<span class="gm-badge gm-badge-linen">' + GM.escapeHtml(spec.floor) + '</span>' +
         '</div>' +
@@ -502,7 +503,7 @@
 
       var heroDocCount = document.querySelector('[data-hero-doc-count]');
       if (heroDocCount) {
-        heroDocCount.textContent = docs.length + '+ Consultants · ' + bInfo.short_name;
+        heroDocCount.textContent = docs.length + '+ Consultants';
       }
 
       if (qbBranch) qbBranch.value = detail.branch;
@@ -516,6 +517,42 @@
       if (homeDocsGrid) {
         homeDocsGrid.innerHTML = docs.slice(0, 6).map(function (doc) {
           return '<div style="width:100%;display:flex;">' + GM.renderDoctorCardHtml(doc, 'executive') + '</div>';
+        }).join('');
+      }
+
+      var beds = nextData.bed_summary || [];
+      var totalBeds = 0;
+      var openBeds = 0;
+      var icuOpen = 0;
+      beds.forEach(function (b) {
+        totalBeds += Number(b.total || 0);
+        openBeds += Number(b.available || 0);
+        if (String(b.room_type || '').toLowerCase().indexOf('icu') !== -1) {
+          icuOpen += Number(b.available || 0);
+        }
+      });
+
+      var heroBedEl = document.querySelector('[data-hero-bed-summary]');
+      if (heroBedEl && beds.length > 0) {
+        heroBedEl.textContent = openBeds + '/' + Math.max(1, totalBeds) + ' Open · ICU: ' + icuOpen;
+      }
+
+      var telGrid = document.getElementById('home-telemetry-bed-grid');
+      if (telGrid && beds.length > 0) {
+        telGrid.innerHTML = beds.map(function (bRow) {
+          var tot = Math.max(1, Number(bRow.total || 1));
+          var avail = Number(bRow.available || 0);
+          var pct = Math.min(100, Math.max(6, Math.round((avail / tot) * 100)));
+          return (
+            '<div class="telemetry-bed-cell">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
+            '<span style="font-weight:700;font-size:0.88rem;color:var(--c-linen);">' + GM.escapeHtml(bRow.room_type) + '</span>' +
+            '<span class="mono-code" style="color:var(--c-linen);">' + avail + '/' + tot + '</span>' +
+            '</div>' +
+            '<div class="telemetry-bar-track"><div class="telemetry-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<div style="font-size:0.74rem;color:var(--linen-82);">' + avail + ' Ready for Admission (' + pct + '% Open)</div>' +
+            '</div>'
+          );
         }).join('');
       }
     });

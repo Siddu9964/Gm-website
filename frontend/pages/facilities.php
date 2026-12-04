@@ -3,17 +3,24 @@
 declare(strict_types=1);
 
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 use GM\Shared\Icons\SvgIcon;
 
+require_once GMW_ROOT . DIRECTORY_SEPARATOR . 'frontend' . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'gallery_section.php';
+
 /** @var string $branch */
+/** @var string $lang */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
 $asset = static fn (string $p): string => ViewHelper::asset($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $facilities = $bootstrap['facilities'] ?? [];
 $bedSummary = $bootstrap['bed_summary'] ?? [];
+$galleryItems = $bootstrap['gallery'] ?? [];
 $bInfo = $bootstrap['branches'][$branch] ?? [
     'short_name' => 'Nagarabhavi',
     'name' => 'GM Hospitals — Nagarabhavi Flagship',
@@ -32,19 +39,24 @@ $bInfo = $bootstrap['branches'][$branch] ?? [
     <div class="gm-reveal gm-reveal-up page-hero-split">
       <div>
         <span class="eyebrow">Tertiary Infrastructure · <span data-branch-short><?= $e($bInfo['short_name']) ?></span></span>
-        <h1 class="display-xl" style="margin-top: 0.9rem;">
-          Spaces engineered for sterile precision &amp; calm healing.
+        <h1 class="display-xl" style="margin-top: 0.9rem;" data-i18n="facilities_title">
+          <?= $e($t('facilities_title')) ?>
         </h1>
       </div>
       <div style="display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;">
         <p class="lead-text">
-          From positive-pressure HEPA laminar-flow operation theatres and 1:1
-          intensivist-supervised ICUs to 24*7 spiral CT imaging and automated pathology.
+          Class-100 HEPA modular OTs, 1:1 intensivist-supervised ICUs, 24*7 spiral CT, and automated pathology.
         </p>
-        <a href="#bed-availability" class="btn btn-primary btn-sm">
-          <?= SvgIcon::render('bed', 16) ?>
-          <span>Check Live Ward &amp; ICU Bed Availability</span>
-        </a>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href="#bed-availability" class="btn btn-primary btn-sm">
+            <?= SvgIcon::render('bed', 16) ?>
+            <span>Live Bed Availability</span>
+          </a>
+          <a href="<?= $e($url('/gallery')) ?>" class="btn btn-outline btn-sm">
+            <span>Photo &amp; Video Gallery</span>
+            <?= SvgIcon::render('arrow-right', 15, 'icon-arrow') ?>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -141,4 +153,6 @@ $bInfo = $bootstrap['branches'][$branch] ?? [
     </div>
   </div>
 </section>
+
+<?= render_gallery_section($galleryItems, true, $lang) ?>
 

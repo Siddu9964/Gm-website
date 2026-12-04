@@ -8,10 +8,14 @@ use GM\Framework\Gateway\ApiGateway;
 use GM\Framework\Http\Request;
 use GM\Shared\Helpers\BranchHelper;
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 
-// Resolve active branch from query param, cookie, or default
+// Resolve active branch & language from query param, cookie, or default
 $branch = BranchHelper::normalize(
     (string) ($_GET['branch'] ?? $_COOKIE['gm_branch'] ?? 'nagarabhavi')
+);
+$lang = Translator::normalize(
+    (string) ($_GET['lang'] ?? $_COOKIE['gm_lang'] ?? 'en')
 );
 
 // Compute route path relative to installation base path (supports both "/" and "/gm_website")
@@ -79,6 +83,9 @@ if ($routePath === '/') {
     $pageView = 'facilities';
     $pageTitle = '24*7 Hospital Facilities & Live Bed Status | GM Hospitals Bengaluru';
     $pageScript = 'assets/js/pages/facilities.js';
+} elseif ($routePath === '/gallery') {
+    $pageView = 'gallery';
+    $pageTitle = 'Hospital Photo & Video Gallery | GM Hospitals Bengaluru';
 } elseif ($routePath === '/services') {
     $pageView = 'services';
     $pageTitle = 'Medical Services & 24*7 Diagnostics Catalog | GM Hospitals Bengaluru';

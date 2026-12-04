@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 use GM\Shared\Helpers\BranchHelper;
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 use GM\Shared\Icons\SvgIcon;
 
 /** @var string $branch */
+/** @var string $lang */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $faqs = $bootstrap['faqs'] ?? [];
 $prepGuides = $bootstrap['admission_prep_guides'] ?? [];
@@ -49,8 +53,8 @@ $journeySteps = [
     <div class="gm-reveal gm-reveal-up page-hero-split">
       <div>
         <span class="eyebrow">Patient &amp; Family Handbook</span>
-        <h1 class="display-xl" style="margin-top: 0.9rem;">
-          Clear guidance at every stage of your hospital visit.
+        <h1 class="display-xl" style="margin-top: 0.9rem;" data-i18n="patient_guide_title">
+          <?= $e($t('patient_guide_title')) ?>
         </h1>
       </div>
       <p class="lead-text">
@@ -65,10 +69,10 @@ $journeySteps = [
   <div class="gm-container">
     <div class="grid-2" style="align-items: start; gap: 2rem;">
       <div class="gm-reveal gm-reveal-up gm-card" style="padding: 2rem;">
-        <span class="eyebrow" style="align-self: flex-start; margin-bottom: 0.85rem;">
-          Live OPD Queue Status
+        <span class="eyebrow" style="align-self: flex-start; margin-bottom: 0.85rem;" data-i18n="token_eyebrow">
+          <?= $e($t('token_eyebrow')) ?>
         </span>
-        <h2 class="display-md">Track Your OPD Token Online</h2>
+        <h2 class="display-md" data-i18n="token_title"><?= $e($t('token_title')) ?></h2>
         <p class="muted-text" style="margin-top: 0.5rem; margin-bottom: 1.35rem;">
           Booked an appointment today? Enter your <strong>Appointment ID</strong> and the
           <strong>last 4 digits</strong> of your registered mobile number to check the live
@@ -77,7 +81,7 @@ $journeySteps = [
 
         <form id="opd-token-form" style="display: flex; flex-direction: column; gap: 0.95rem;">
           <div class="gm-field">
-            <label class="gm-label" for="tok-apt">Appointment ID</label>
+            <label class="gm-label" for="tok-apt" data-i18n="token_apt_label"><?= $e($t('token_apt_label')) ?></label>
             <input
               type="text"
               id="tok-apt"
@@ -87,7 +91,7 @@ $journeySteps = [
             />
           </div>
           <div class="gm-field">
-            <label class="gm-label" for="tok-phone">Last 4 Digits of Mobile Number</label>
+            <label class="gm-label" for="tok-phone" data-i18n="token_phone_label"><?= $e($t('token_phone_label')) ?></label>
             <input
               type="text"
               id="tok-phone"
@@ -100,7 +104,7 @@ $journeySteps = [
           </div>
           <button type="submit" class="btn btn-primary" id="tok-submit-btn">
             <?= SvgIcon::render('radio', 16) ?>
-            <span>Check Live Queue Position</span>
+            <span data-i18n="token_btn"><?= $e($t('token_btn')) ?></span>
           </button>
         </form>
 

@@ -77,6 +77,7 @@
               '</div>' +
               '<div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.45rem;">' +
+              '<span class="tech-code-tag">' + GM.escapeHtml(spec.code || ('DEPT-' + String(num).padStart(3, '0'))) + '</span>' +
               '<span class="gm-badge gm-badge-tonal">' + GM.escapeHtml(spec.category) + '</span>' +
               '<span class="muted-text" style="font-size:0.76rem;font-weight:700;">' + GM.escapeHtml(spec.floor) + '</span>' +
               '</div>' +
@@ -125,7 +126,7 @@
           return '<li style="font-size:0.86rem;">' + GM.escapeHtml(p) + '</li>';
         }).join('');
         var techs = (activeSpec.technology || []).map(function (t) {
-          return '<span class="dept-tech-pill">✦ ' + GM.escapeHtml(t) + '</span>';
+          return '<span class="dept-tech-pill">+ ' + GM.escapeHtml(t) + '</span>';
         }).join('');
 
         container.innerHTML =
@@ -134,6 +135,7 @@
           '<div class="dept-explorer-stage">' +
           '<div class="dept-stage-banner section-emerald bg-architectural-grid">' +
           '<div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.9rem;">' +
+          '<span class="tech-code-tag">' + GM.escapeHtml(activeSpec.code || 'DEPT-001') + '</span>' +
           '<span class="eyebrow">' + GM.escapeHtml(activeSpec.category) + '</span>' +
           '<span class="gm-badge gm-badge-linen">' + GM.escapeHtml(activeSpec.floor) + '</span>' +
           '</div>' +

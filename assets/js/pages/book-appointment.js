@@ -59,7 +59,7 @@
             : 'GM Hospitals — Nagarabhavi';
       }
       if (sumDoc) {
-        sumDoc.textContent = state.selectedDoctor ? state.selectedDoctor.full_name : 'Select a specialist';
+        sumDoc.textContent = state.selectedDoctor ? state.selectedDoctor.full_name : (GM.t('wiz_select_specialist') || 'Select a specialist');
       }
       if (sumDocMeta) {
         if (state.selectedDoctor) {
@@ -212,7 +212,7 @@
             '<div class="muted-text" style="font-size:0.82rem;">' + GM.escapeHtml(d.specialization) + ' · ' + GM.escapeHtml(d.qualification) + '</div>' +
             '<div class="muted-text tabular-nums" style="font-size:0.8rem;">OPD: ' + GM.escapeHtml(d.available_days) + ' (' + GM.escapeHtml(d.timings_display) + ')</div>' +
             '<button type="button" class="btn ' + (isSelected ? 'btn-primary' : 'btn-outline') + ' btn-sm" style="margin-top:auto;" data-select-doctor="' + GM.escapeHtml(d.doctor_id) + '">' +
-            '<span>Select &amp; View Slots</span>' +
+            '<span>' + GM.escapeHtml(GM.t('wiz_select_slots') || 'Select & View Slots') + '</span>' +
             '</button>' +
             '</div>'
           );
@@ -221,14 +221,14 @@
 
       stage.innerHTML =
         '<div>' +
-        '<h2 class="display-md" style="margin-bottom:1.15rem;">1. Choose Campus &amp; Specialist</h2>' +
+        '<h2 class="display-md" style="margin-bottom:1.15rem;">' + GM.escapeHtml(GM.t('wiz_step1_heading') || '1. Choose Campus & Specialist') + '</h2>' +
         '<div class="grid-2" style="margin-bottom:1.25rem;">' +
-        '<div class="gm-field"><label class="gm-label" for="wiz-branch">Hospital Campus</label>' +
+        '<div class="gm-field"><label class="gm-label" for="wiz-branch">' + GM.escapeHtml(GM.t('wiz_hospital_campus') || 'Hospital Campus') + '</label>' +
         '<select id="wiz-branch" class="gm-select">' +
         '<option value="nagarabhavi"' + (state.wizBranch === 'nagarabhavi' ? ' selected' : '') + '>GM Hospitals — Nagarabhavi (Main)</option>' +
         '<option value="basaveshwaranagar"' + (state.wizBranch === 'basaveshwaranagar' ? ' selected' : '') + '>GM Hospitals — Basaveshwaranagar</option>' +
         '</select></div>' +
-        '<div class="gm-field"><label class="gm-label" for="wiz-specialty">Filter by Department</label>' +
+        '<div class="gm-field"><label class="gm-label" for="wiz-specialty">' + GM.escapeHtml(GM.t('wiz_filter_dept') || 'Filter by Department') + '</label>' +
         '<select id="wiz-specialty" class="gm-select"><option value="">All Specialties</option>' + specOpts + '</select></div>' +
         '</div>' +
         docsBody +
@@ -292,17 +292,17 @@
       stage.innerHTML =
         '<div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">' +
-        '<h2 class="display-md">2. Select Date &amp; Time Slot</h2>' +
-        '<button type="button" class="btn btn-outline btn-sm" id="wiz-back-1">← Change Doctor</button>' +
+        '<h2 class="display-md">' + GM.escapeHtml(GM.t('wiz_step2_heading') || '2. Select Date & Time Slot') + '</h2>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="wiz-back-1">' + GM.escapeHtml(GM.t('wiz_change_doctor') || '← Change Doctor') + '</button>' +
         '</div>' +
         '<div class="gm-field" style="max-width:280px;margin-bottom:1.35rem;">' +
-        '<label class="gm-label" for="wiz-date">Appointment Date</label>' +
+        '<label class="gm-label" for="wiz-date">' + GM.escapeHtml(GM.t('wiz_appt_date') || 'Appointment Date') + '</label>' +
         '<input type="date" id="wiz-date" class="gm-input tabular-nums" min="' + GM.escapeHtml(today) + '" value="' + GM.escapeHtml(state.date) + '" />' +
         '</div>' +
         slotsHtml +
         '<div class="wiz-submit-row">' +
         '<button type="button" class="btn btn-primary" id="wiz-next-3"' + (state.selectedTime ? '' : ' disabled') + '>' +
-        '<span>Continue to Patient Details</span>' + icons.render('arrow-right', 16, 'icon-arrow') +
+        '<span>' + GM.escapeHtml(GM.t('wiz_continue_details') || 'Continue to Patient Details') + '</span>' + icons.render('arrow-right', 16, 'icon-arrow') +
         '</button>' +
         '</div>' +
         '</div>';
@@ -561,6 +561,13 @@
       else if (state.step === 3) renderStep3();
       else if (state.step === 4) renderStep4();
     }
+
+    document.addEventListener('gm:lang-changed', function () {
+      updateSummaryAndStepper();
+      if (state.step === 1 || state.step === 2) {
+        render();
+      }
+    });
 
     loadDoctorsForBranch();
   });

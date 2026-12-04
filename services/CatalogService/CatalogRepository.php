@@ -84,6 +84,11 @@ final class CatalogRepository
             'tpa_partners' => HospitalCatalogData::tpaPartners(),
             'testimonials' => HospitalCatalogData::testimonials(),
             'faqs' => HospitalCatalogData::faqs(),
+            'clinical_standards' => HospitalCatalogData::clinicalStandards(),
+            'clinical_technologies' => HospitalCatalogData::clinicalTechnologies(),
+            'health_packages' => HospitalCatalogData::healthPackages(),
+            'gallery' => HospitalCatalogData::galleryItems(),
+            'gallery_videos' => HospitalCatalogData::galleryVideos(),
         ];
     }
 }

@@ -3,12 +3,16 @@
 declare(strict_types=1);
 
 use GM\Shared\Helpers\ViewHelper;
+use GM\Shared\I18n\Translator;
 use GM\Shared\Icons\SvgIcon;
 
+/** @var string $lang */
 /** @var array<string, mixed> $bootstrap */
 
+$lang = Translator::normalize($lang ?? 'en');
 $e = static fn (mixed $v): string => ViewHelper::e($v);
 $url = static fn (string $p): string => ViewHelper::url($p);
+$t = static fn (string $k): string => Translator::t($k, $lang);
 
 $specialties = $bootstrap['specialties'] ?? [];
 $categories = [];
@@ -31,8 +35,8 @@ foreach ($specialties as $s) {
     <div class="gm-reveal gm-reveal-up page-hero-split">
       <div>
         <span class="eyebrow"><?= count($specialties) ?: 16 ?> Clinical Specialties &amp; Units</span>
-        <h1 class="display-xl" style="margin-top: 0.9rem;">
-          Multidisciplinary medical &amp; surgical specialties.
+        <h1 class="display-xl" style="margin-top: 0.9rem;" data-i18n="depts_title">
+          <?= $e($t('depts_title')) ?>
         </h1>
       </div>
       <p class="lead-text">
@@ -93,6 +97,7 @@ foreach ($specialties as $s) {
 
             <div>
               <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem;">
+                <span class="tech-code-tag"><?= $e($spec['code'] ?? ('DEPT-' . str_pad((string) ($idx + 1), 3, '0', STR_PAD_LEFT))) ?></span>
                 <span class="gm-badge gm-badge-tonal"><?= $e($spec['category']) ?></span>
                 <span class="muted-text" style="font-size: 0.76rem; font-weight: 700;"><?= $e($spec['floor']) ?></span>
               </div>

@@ -192,6 +192,11 @@ final class ApiGateway
             'tpa_partners' => $catalog['tpa_partners'] ?? [],
             'testimonials' => $catalog['testimonials'] ?? [],
             'faqs' => $catalog['faqs'] ?? [],
+            'clinical_standards' => $catalog['clinical_standards'] ?? [],
+            'clinical_technologies' => $catalog['clinical_technologies'] ?? [],
+            'health_packages' => $catalog['health_packages'] ?? [],
+            'gallery' => $catalog['gallery'] ?? [],
+            'gallery_videos' => $catalog['gallery_videos'] ?? [],
             'bed_summary' => $beds,
         ]);
     }

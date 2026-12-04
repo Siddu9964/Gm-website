@@ -18,7 +18,7 @@ final class HospitalCatalogData
         return [
             'name' => 'GM Hospitals',
             'legal_name' => 'GM Healthcare — A Unit of GM Group',
-            'tagline' => 'Precision Medicine. Compassionate Healing.',
+            'tagline' => 'Precision Medicine. Advanced Tertiary Care.',
             'motto' => 'Quality is never an accident. It is the result of planning, teamwork, and a commitment to excellence.',
             'group_founded' => '1958',
             'founder' => 'Late Sri G. Mallikarjunappa (Former Member of Parliament)',
@@ -26,12 +26,12 @@ final class HospitalCatalogData
                 [
                     'name' => 'Sri G. M. Lingaraju',
                     'role' => 'Group Chairman, GM Group',
-                    'quote' => 'Our commitment in West Bengaluru is simple: bring tertiary-grade surgical, critical care, and diagnostic excellence within reach of every family with dignity and transparency.',
+                    'quote' => 'Our mandate in West Bengaluru is clear: deliver tertiary-grade surgical, critical care, and diagnostic precision within reach of every family with clinical integrity and transparent pricing.',
                 ],
                 [
                     'name' => 'Sri G. M. Prasanna Kumar',
                     'role' => 'Director, GM Group Healthcare',
-                    'quote' => 'By uniting compassionate clinicians, laminar-flow surgical infrastructure, and our digital GM_HMS clinical backbone, every patient journey is safer, faster, and accountable.',
+                    'quote' => 'By integrating board-certified specialists, HEPA laminar-flow surgical suites, and our digital GM_HMS clinical backbone, every patient episode is measurable, safer, and accountable.',
                 ],
             ],
             'email' => 'wellness@gmhospitals.in',
@@ -60,8 +60,8 @@ final class HospitalCatalogData
                 [
                     'value' => '120',
                     'suffix' => 'K+',
-                    'label' => 'Lives Touched',
-                    'detail' => 'Trusted community healthcare across West Bengaluru',
+                    'label' => 'Patients Treated',
+                    'detail' => 'Accredited tertiary care across West Bengaluru',
                 ],
             ],
         ];
@@ -392,7 +392,7 @@ final class HospitalCatalogData
                 'icon' => 'shield-plus',
                 'floor' => '3rd Floor · Comprehensive Oncology Care',
                 'tagline' => 'Early cancer detection, organ-preserving onco-surgery, day-care chemotherapy, and palliative support.',
-                'overview' => 'Our multidisciplinary oncology service provides compassionate, evidence-driven cancer screening, biopsy diagnostics, curative organ-conserving surgical resections, targeted therapy/chemotherapy day-care, and supportive pain management.',
+                'overview' => 'Our multidisciplinary oncology service provides structured, evidence-driven cancer screening, biopsy diagnostics, curative organ-conserving surgical resections, targeted therapy/chemotherapy day-care, and supportive pain management.',
                 'conditions' => [
                     'Breast, Cervical & Ovarian Cancers',
                     'Head, Neck & Oral Malignancies',
@@ -664,41 +664,41 @@ final class HospitalCatalogData
         return [
             [
                 'id' => 'cardiac-golden-hour',
-                'badge' => 'First 60 Minutes · Cardiac Protocol',
-                'title' => 'Suspected Heart Attack',
+                'badge' => 'CODE STEMI · < 60 MIN',
+                'title' => 'Acute Coronary & Cardiac Triage',
                 'icon' => 'heart-pulse',
                 'signs' => [
                     'Central chest pressure, squeezing, fullness, or burning lasting over 10 minutes',
                     'Pain radiating to the left arm, shoulder, neck, jaw, or upper back',
                     'Sudden breathlessness, cold clammy sweat, or unexplained dizziness',
                 ],
-                'immediate_action' => 'Have the person sit upright and rest immediately. Do not let them drive themselves—call our 24*7 Emergency Desk for immediate ECG, STAT Troponin-I, and Coronary ICU stabilization.',
+                'immediate_action' => 'Sit upright and call our 24*7 Emergency Desk immediately for STAT ECG, Troponin-I, and Coronary ICU stabilization.',
                 'specialty_slug' => 'cardiology',
             ],
             [
                 'id' => 'stroke-be-fast',
-                'badge' => 'BE-FAST · Golden Window',
-                'title' => 'Acute Stroke Warning Signs',
+                'badge' => 'CODE STROKE · BE-FAST',
+                'title' => 'Acute Neuro & Stroke Protocol',
                 'icon' => 'brain',
                 'signs' => [
                     'Balance loss or sudden unsteadiness & blurred/double Eye vision',
                     'Facial drooping on one side when smiling & Arm weakness/numbness',
                     'Slurred, confused Speech — note the exact Time symptoms started',
                 ],
-                'immediate_action' => 'Do not give food, water, or oral tablets (choking risk). Note the exact symptom onset time and rush to our 24*7 Multi-Slice CT Scanner & Neurosciences Emergency unit.',
+                'immediate_action' => 'Note exact symptom onset time. Avoid oral food/tablets and bring the patient immediately to our 24*7 CT & Neuro Emergency unit.',
                 'specialty_slug' => 'neurology-neurosurgery',
             ],
             [
                 'id' => 'trauma-acute-care',
-                'badge' => 'Zero-Wait Triage · 24*7 Casualty',
-                'title' => 'Accidents, Fractures & Acute Pain',
+                'badge' => 'LEVEL-1 TRIAGE · 24*7 STAT',
+                'title' => 'Polytrauma, Fractures & Acute Care',
                 'icon' => 'ambulance',
                 'signs' => [
                     'Road traffic accidents, head injury, loss of consciousness, or heavy bleeding',
                     'Limb deformity, suspected fracture, or deep lacerations/burns',
                     'Sudden severe abdominal pain, high-grade fever with chills, or acute breathlessness',
                 ],
-                'immediate_action' => 'Avoid moving the neck/spine after major trauma; apply clean firm pressure on active bleeding. Our Ground-Floor Resuscitation Bay, C-Arm, CT, and Laminar-Flow OTs are staffed 24*7.',
+                'immediate_action' => 'Stabilize neck/spine, apply firm pressure to bleeding, and proceed directly to our 24*7 Casualty, CT, and Modular OT wing.',
                 'specialty_slug' => 'orthopedics',
             ],
         ];
@@ -819,7 +819,7 @@ final class HospitalCatalogData
                 'title' => '24*7 Emergency, Trauma & Casualty',
                 'badge' => 'Round-the-Clock · Zero Wait Triage',
                 'icon' => 'ambulance',
-                'summary' => 'Dedicated ground-floor resuscitation bays staffed 24*7 by emergency medical officers, trauma nurses, and rapid surgical/cardiac call teams.',
+                'summary' => 'Ground-floor resuscitation bays staffed 24*7 by emergency physicians, trauma nurses, and on-call surgical teams.',
                 'highlights' => [
                     'Golden-hour stroke, cardiac & polytrauma protocols',
                     'Crash-cart, defibrillator & bedside multipara monitors',
@@ -833,7 +833,7 @@ final class HospitalCatalogData
                 'title' => 'Advanced Intensive Care Unit (ICU) & Isolation',
                 'badge' => 'Intensivist Supervised · 1:1 Nursing',
                 'icon' => 'heart-pulse',
-                'summary' => 'High-dependency medical, surgical, and neuro-cardiac ICU beds outfitted with invasive/non-invasive ventilators, central monitoring, and dedicated isolation rooms.',
+                'summary' => 'Medical, surgical, and neuro-cardiac ICU beds with ventilators, central telemetry, and HEPA isolation bays.',
                 'highlights' => [
                     'Multi-parameter hemodynamic & SpO2 central telemetry',
                     'Dedicated isolation suites for immunocompromised/infectious care',
@@ -847,7 +847,7 @@ final class HospitalCatalogData
                 'title' => 'Modular Laminar-Flow Operation Theatres',
                 'badge' => 'HEPA Sterile Airflow · WHO Safety Protocol',
                 'icon' => 'shield-check',
-                'summary' => 'Ultra-clean modular surgical suites engineered with positive-pressure HEPA laminar airflow to maintain near-zero infection rates across joint replacement, neuro, and laparoscopic surgeries.',
+                'summary' => 'Positive-pressure Class-100 HEPA surgical suites engineered for sterile joint, neuro, and laparoscopic procedures.',
                 'highlights' => [
                     'Unidirectional HEPA laminar airflow & seamless antibacterial surfaces',
                     'HD laparoscopic towers, Holmium laser & C-arm fluoroscopy',
@@ -861,7 +861,7 @@ final class HospitalCatalogData
                 'title' => '24*7 Radiology & Diagnostic Imaging',
                 'badge' => 'CT · Digital X-Ray · USG · 2D Echo',
                 'icon' => 'scan-line',
-                'summary' => 'In-house round-the-clock diagnostic wing integrated with HL7/RIS workflows for rapid, high-precision cross-sectional and bedside imaging.',
+                'summary' => '24*7 diagnostic imaging wing integrated with HL7/RIS workflows for rapid CT, X-Ray, and Echo reporting.',
                 'highlights' => [
                     '24*7 Multi-Slice Spiral CT Scanner (Brain, Chest, Abdomen, Trauma)',
                     'High-frequency Digital Radiography (X-Ray) with instant PACS viewing',
@@ -875,7 +875,7 @@ final class HospitalCatalogData
                 'title' => '24*7 Automated Clinical Pathology Laboratory',
                 'badge' => 'LIS Integrated · Rapid Turnaround',
                 'icon' => 'microscope',
-                'summary' => 'Full-fledged biochemistry, hematology, microbiology, serology, and histopathology laboratory delivering barcode-tracked results straight to your treating consultant.',
+                'summary' => 'Automated biochemistry, hematology, and microbiology lab with barcode tracking and EMR report sync.',
                 'highlights' => [
                     'Automated hematology, biochemistry, hormone & cardiac marker analyzers',
                     'Automated critical-value alert notifications to treating doctors',
@@ -889,7 +889,7 @@ final class HospitalCatalogData
                 'title' => '24*7 In-House Pharmacy & Patient Support',
                 'badge' => 'Cold-Chain Verified · 24 Hours',
                 'icon' => 'pill',
-                'summary' => "Round-the-clock licensed hospital pharmacy directly linked to doctors' digital e-prescriptions with strict FIFO batch & expiry controls.",
+                'summary' => "24*7 licensed pharmacy synced with doctors' e-prescriptions under strict cold-chain and FIFO batch control.",
                 'highlights' => [
                     'Direct e-prescription sync eliminating transcription errors',
                     'Strict cold-chain storage for vaccines, insulin & biologics',
@@ -932,19 +932,19 @@ final class HospitalCatalogData
                 'name' => 'Raghavendra Rao K.',
                 'location' => 'Nagarabhavi 2nd Stage',
                 'specialty' => 'Orthopedics & Joint Care',
-                'quote' => 'My mother underwent total knee replacement at GM Hospitals Nagarabhavi. From the laminar-flow surgery to daily physiotherapy and spotless private room care, she walked comfortably within three days.',
+                'quote' => 'Total knee replacement at Nagarabhavi was seamless—sterile surgical care, clear billing, and assisted walking within three days.',
             ],
             [
                 'name' => 'Sowmya & Karthik N.',
                 'location' => 'Basaveshwaranagar',
                 'specialty' => 'Obstetrics & Maternity',
-                'quote' => "Every antenatal scan, late-night query, and our baby's delivery was handled with extraordinary warmth and calm professionalism. Digital prescriptions and lab coordination made every follow-up effortless.",
+                'quote' => 'Antenatal scans, delivery, and follow-up lab coordination were handled with structured clinical oversight and zero confusion.',
             ],
             [
                 'name' => 'Prakash Murthy S.',
                 'location' => 'Vijayanagar, West Bengaluru',
                 'specialty' => 'Nephrology & Laser Urology',
-                'quote' => 'Admitted via 24*7 emergency with severe kidney stone pain—CT scan was completed in 20 minutes, cashless insurance was approved smoothly, and laser lithotripsy had me back home pain-free the next evening.',
+                'quote' => 'Admitted via 24*7 emergency—CT scan completed in 20 minutes, cashless TPA approved, and laser stone procedure done smoothly.',
             ],
         ];
     }
@@ -1287,6 +1287,279 @@ final class HospitalCatalogData
                 'total' => 10,
                 'available' => 3,
                 'features' => '1:1 intensivist & ICU nursing, multipara telemetry, ventilator & HEPA isolation bays',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, string>>
+     */
+    public static function clinicalStandards(): array
+    {
+        return [
+            ['code' => 'WHO-SSC', 'label' => 'WHO Surgical Safety Checklist'],
+            ['code' => 'ISO-CLASS-100', 'label' => 'HEPA Laminar-Flow Modular OTs'],
+            ['code' => '24x7 STAT-CT', 'label' => 'Multi-Slice Spiral CT & PACS'],
+            ['code' => 'LIS-NABL', 'label' => '24*7 Automated Pathology Lab'],
+            ['code' => 'GM_HMS EMR', 'label' => 'Unified Digital Patient Records'],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public static function clinicalTechnologies(): array
+    {
+        return [
+            [
+                'code' => 'SYS-OT-100',
+                'icon' => 'shield-check',
+                'title' => 'HEPA Laminar-Flow OTs',
+                'summary' => 'Positive-pressure Class-100 sterile suites for orthopedic, neuro, and minimal access surgery.',
+                'specs' => [
+                    '0.3-micron HEPA unidirectional airflow',
+                    'HD 4K laparoscopic & arthroscopic towers',
+                    'Digital C-arm fluoroscopy & Holmium laser',
+                ],
+            ],
+            [
+                'code' => 'SYS-RAD-CT',
+                'icon' => 'scan-line',
+                'title' => 'Spiral CT & Digital PACS',
+                'summary' => 'Low-dose multi-slice CT, digital X-Ray, and 2D Echo synced via HL7/RIS imaging consoles.',
+                'specs' => [
+                    '24*7 acute stroke & polytrauma CT protocols',
+                    'Instant digital PACS console viewing',
+                    'Bedside portable X-Ray & ICU ultrasound',
+                ],
+            ],
+            [
+                'code' => 'SYS-LAB-LIS',
+                'icon' => 'microscope',
+                'title' => 'Automated STAT Pathology',
+                'summary' => 'Barcode-tracked hematology, biochemistry, and cardiac markers with critical-value alerts.',
+                'specs' => [
+                    '45-minute STAT Troponin-I & ABG turnaround',
+                    'Automated LIS sync to consultant EMR',
+                    'Strict internal & external QC calibration',
+                ],
+            ],
+            [
+                'code' => 'SYS-HMS-EMR',
+                'icon' => 'activity',
+                'title' => 'GM_HMS Digital Telemetry',
+                'summary' => 'Unified multi-campus EMR linking OPD tokens, ICU monitors, and closed-loop eMAR.',
+                'specs' => [
+                    'Real-time ward & ICU bed telemetry',
+                    'Zero-transcription digital e-prescriptions',
+                    'Single family UHID across both campuses',
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public static function healthPackages(): array
+    {
+        return [
+            [
+                'code' => 'PKG-EXEC-01',
+                'badge' => '42 Parameters · 12-Hr Fasting',
+                'title' => 'Executive Preventive Health Screening',
+                'price_now' => 2499,
+                'price_was' => 3800,
+                'includes' => [
+                    'CBC (5-Part Diff), Fasting Glucose & HbA1c',
+                    'Lipid, Liver (LFT) & Renal (RFT) Profiles',
+                    'TSH, Urine Routine & 12-Lead Digital ECG',
+                    'Chest X-Ray PA & Physician Consultation',
+                ],
+            ],
+            [
+                'code' => 'PKG-CARD-02',
+                'badge' => 'Cardiac Risk · Same-Day Report',
+                'title' => 'Comprehensive Cardiac & Metabolic Panel',
+                'price_now' => 3499,
+                'price_was' => 5200,
+                'includes' => [
+                    '2D Doppler Echocardiography & 12-Lead ECG',
+                    'Lipid Profile, Apolipoproteins & hs-CRP',
+                    'HbA1c, Renal Electrolytes & Thyroid Panel',
+                    'Cardiologist Consultation & Risk Review',
+                ],
+            ],
+            [
+                'code' => 'PKG-DIAB-03',
+                'badge' => 'Endocrine & Renal Care',
+                'title' => 'Diabetic & Renal Function Surveillance',
+                'price_now' => 1899,
+                'price_was' => 2900,
+                'includes' => [
+                    'Fasting & PP Glucose + HbA1c',
+                    'Renal Function (Creatinine, Urea, eGFR)',
+                    'Urine Microalbumin & Lipid Panel',
+                    'Diabetologist Review & Diet Plan',
+                ],
+            ],
+            [
+                'code' => 'PKG-WOM-04',
+                'badge' => 'Women Wellness · 35+ Tests',
+                'title' => 'Comprehensive Women Preventive Panel',
+                'price_now' => 2999,
+                'price_was' => 4400,
+                'includes' => [
+                    'CBC, Ferritin, Calcium, Vit D3 & B12',
+                    'Thyroid (T3, T4, TSH), HbA1c & Lipid Panel',
+                    'Ultrasound Abdomen & Pelvis (USG)',
+                    'OBG Specialist Consultation',
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, string>>
+     */
+    public static function galleryItems(): array
+    {
+        return [
+            [
+                'id' => 'gal-campus',
+                'category' => 'Campus & ER',
+                'tag' => '24*7 Casualty',
+                'title' => 'GM Hospitals Flagship Campus',
+                'caption' => 'Nagarabhavi main campus with dedicated 24*7 ambulance bay and ground-floor triage.',
+                'image' => '/assets/images/gm-interior.jpg',
+            ],
+            [
+                'id' => 'gal-opd',
+                'category' => 'Campus & ER',
+                'tag' => 'Smart OPD',
+                'title' => 'Digital OPD Reception & Token Lobby',
+                'caption' => 'Self-check-in kiosks, live queue telemetry screens, and streamlined outpatient registration.',
+                'image' => '/assets/images/gallery-opd.jpg',
+            ],
+            [
+                'id' => 'gal-ot',
+                'category' => 'Critical Care & OT',
+                'tag' => 'ISO Class-100',
+                'title' => 'HEPA Laminar-Flow Modular OT',
+                'caption' => 'Positive-pressure surgical suite with HD laparoscopic towers and digital C-arm.',
+                'image' => '/assets/images/facility-ot.jpg',
+            ],
+            [
+                'id' => 'gal-icu',
+                'category' => 'Critical Care & OT',
+                'tag' => '1:1 Monitoring',
+                'title' => 'Multi-Specialty Intensive Care Unit',
+                'caption' => 'Ventilator-equipped ICU beds with central hemodynamic telemetry and HEPA isolation.',
+                'image' => '/assets/images/facility-icu.jpg',
+            ],
+            [
+                'id' => 'gal-cathlab',
+                'category' => 'Critical Care & OT',
+                'tag' => 'Cardiac & Neuro',
+                'title' => 'Digital Angiography & Imaging Suite',
+                'caption' => 'High-precision robotic C-arm suite with multi-pane live hemodynamic monitoring.',
+                'image' => '/assets/images/gallery-cathlab.jpg',
+            ],
+            [
+                'id' => 'gal-rad',
+                'category' => 'Diagnostics & Lab',
+                'tag' => '24*7 Spiral CT',
+                'title' => 'Radiology & Cross-Sectional CT Wing',
+                'caption' => 'Round-the-clock Multi-Slice CT, Digital DR X-Ray, and PACS console reporting.',
+                'image' => '/assets/images/facility-radiology.jpg',
+            ],
+            [
+                'id' => 'gal-lab',
+                'category' => 'Diagnostics & Lab',
+                'tag' => 'Automated LIS',
+                'title' => '24*7 Clinical Pathology Laboratory',
+                'caption' => 'Barcode-tracked hematology, biochemistry, and 45-minute STAT biomarker analyzers.',
+                'image' => '/assets/images/facility-lab.jpg',
+            ],
+            [
+                'id' => 'gal-suite',
+                'category' => 'Patient Care',
+                'tag' => 'Deluxe Suite',
+                'title' => 'Private Deluxe Inpatient Suite',
+                'caption' => 'Climate-controlled recovery room with smart bed, telemetry monitor, and nursing call.',
+                'image' => '/assets/images/gallery-suite.jpg',
+            ],
+        ];
+    }
+
+    /**
+     * Clinical & campus video tour links (supports YouTube, Vimeo, MP4, or external video URLs).
+     * Replace `video_url` with any direct YouTube watch/youtu.be/MP4 URL to enable inline modal playback.
+     *
+     * @return array<int, array<string, string>>
+     */
+    public static function galleryVideos(): array
+    {
+        return [
+            [
+                'id' => 'vid-campus',
+                'code' => 'VID-01',
+                'category' => 'Campus Walkthrough',
+                'duration' => '02:30',
+                'title' => 'GM Hospitals Dual-Campus & 24*7 Emergency Tour',
+                'caption' => 'Walkthrough of Nagarabhavi & Basaveshwaranagar emergency bays, smart OPD lobby, and triage.',
+                'poster' => '/assets/images/gm-interior.jpg',
+                'video_url' => 'https://www.youtube.com/results?search_query=GM+Hospitals+Nagarabhavi+Bengaluru',
+            ],
+            [
+                'id' => 'vid-opd',
+                'code' => 'VID-02',
+                'category' => 'Campus Walkthrough',
+                'duration' => '01:45',
+                'title' => 'Digital OPD Check-In & Live Queue System',
+                'caption' => 'How online APT passes, vitals sync, and GM_HMS token boards streamline consultations.',
+                'poster' => '/assets/images/gallery-opd.jpg',
+                'video_url' => 'https://www.youtube.com/results?search_query=GM+Hospitals+Bengaluru+OPD',
+            ],
+            [
+                'id' => 'vid-ot',
+                'code' => 'VID-03',
+                'category' => 'Surgical & ICU',
+                'duration' => '03:10',
+                'title' => 'ISO Class-100 HEPA Laminar-Flow Modular OTs',
+                'caption' => 'Inside our sterile surgical suites, HD laparoscopic towers, and digital C-arm units.',
+                'poster' => '/assets/images/facility-ot.jpg',
+                'video_url' => 'https://www.youtube.com/results?search_query=GM+Hospitals+Modular+Operation+Theatre',
+            ],
+            [
+                'id' => 'vid-icu',
+                'code' => 'VID-04',
+                'category' => 'Surgical & ICU',
+                'duration' => '02:20',
+                'title' => 'Intensive Care Unit & Central Telemetry Monitoring',
+                'caption' => '1:1 intensivist-supervised ICU bays, ventilator support, and HEPA isolation protocols.',
+                'poster' => '/assets/images/facility-icu.jpg',
+                'video_url' => 'https://www.youtube.com/results?search_query=GM+Hospitals+ICU+Critical+Care',
+            ],
+            [
+                'id' => 'vid-cathlab',
+                'code' => 'VID-05',
+                'category' => 'Surgical & ICU',
+                'duration' => '02:05',
+                'title' => 'Digital Angiography & Cardiac Emergency Suite',
+                'caption' => 'Rapid coronary evaluation, 2D Echo, and golden-hour chest pain stabilization.',
+                'poster' => '/assets/images/gallery-cathlab.jpg',
+                'video_url' => 'https://www.youtube.com/results?search_query=GM+Hospitals+Cardiology+Bengaluru',
+            ],
+            [
+                'id' => 'vid-diagnostics',
+                'code' => 'VID-06',
+                'category' => 'Diagnostics',
+                'duration' => '02:15',
+                'title' => '24*7 Spiral CT, PACS Imaging & Automated Lab',
+                'caption' => 'Cross-sectional CT scanning and barcode-tracked pathology with 45-minute STAT markers.',
+                'poster' => '/assets/images/facility-radiology.jpg',
+                'video_url' => 'https://www.youtube.com/results?search_query=GM+Hospitals+Diagnostics+CT+Lab',
             ],
         ];
     }
